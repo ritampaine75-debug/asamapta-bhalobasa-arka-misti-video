@@ -1,0 +1,18 @@
+name: rename-video
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f 3a3699c25b2c24a30285d50829969db12cb5db36f3129b7f109fb1233ac9d819.mp4 ]; then
+            mv -f 3a3699c25b2c24a30285d50829969db12cb5db36f3129b7f109fb1233ac9d819.mp4 video.mp4
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add -A
+            git commit -m "Rename video to video.mp4"
+            git push
+          fi
